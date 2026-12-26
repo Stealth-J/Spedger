@@ -18,6 +18,7 @@ def link_json_to_obj_and_update(data, code_tuple):
     for each in data.get('outcomes'):
         try:
             if each.get('status') == 4 and each.get('markets')[0].get('status') == 3:
+                print(f"{each.get('homeTeamName')} - {each.get('awayTeamName')}")
                 if each.get('matchStatus') in accepted_status:
                     eventId = each.get('eventId')
                     home = each.get('homeTeamName')
