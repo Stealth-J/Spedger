@@ -14,12 +14,10 @@ def link_json_to_obj_and_update(data, code_tuple):
     outcomes_dict_ids = {}
     outcomes_dict_teams = {}
     accepted_status = ['Ended', 'Cancelled', 'AP', 'AET']
-    print('the first function was entered')
 
     for each in data.get('outcomes'):
         try:
             if each.get('status') == 4 and each.get('markets')[0].get('status') == 3:
-                print(f"{each.get('homeTeamName')} - {each.get('awayTeamName')}")
                 if each.get('matchStatus') in accepted_status:
                     eventId = each.get('eventId')
                     home = each.get('homeTeamName')
@@ -78,12 +76,11 @@ def update_live_games():
 
     print(f'Scraping took {perf_counter()-t:.2f}s')
 
-    print(results)
     for result, code_tuple in zip(results, codes_tuple):
         if result[0]:
             try:
                 data = result[1].get('data')
-                updated_events = link_json_to_obj_and_update(data, code_tuple)
+                updated_events = link_json_to_obj_and_update(data, code_tuple)  
                 updated_events_total.extend(updated_events)
 
             except Exception as e:
