@@ -78,6 +78,7 @@ def update_live_games():
 
     print(f'Scraping took {perf_counter()-t:.2f}s')
 
+    print(results)
     for result, code_tuple in zip(results, codes_tuple):
         if result[0]:
             try:
