@@ -22,6 +22,13 @@ async def scrape_site(url, platform, client):
         print(f"Status: {response.status_code}")
         print(f"Content-Type: {response.headers.get('content-type')}")
         print(f"Response body: {response.text[:1000]}")
+
+        print("URL:", response.url)
+        print("History:", response.history)
+        print("Headers:", dict(response.headers))
+        print("Request headers:", dict(response.request.headers))
+        print("Location:", response.headers.get("location"))
+        print("Retry-After:", response.headers.get("retry-after"))
         data = response.json()
         scrape_msg = data.get('message')
 
