@@ -17,8 +17,13 @@ async def scrape_site(url, platform, client):
     try:
         async with sem:
             response = await client.get(url, headers = headers)
+
+        print('1st one')
         response.raise_for_status()
+        print('2nd one')
         data = response.json()
+        print(data)
+        print('3rd one')
         scrape_msg = data.get('message')
 
         if scrape_msg != 'Success':
