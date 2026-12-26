@@ -87,8 +87,8 @@ def update_live_games():
 
             except Exception as e:
                 print(f'Error - {str(e)}')
-
-    print('Done with All')
+        else:
+            print('Done with All')
 
     SlipEvent.objects.bulk_update(updated_events_total, ['event_settled', 'event_won', 'event_cancelled', 'event_postponed'])
 
